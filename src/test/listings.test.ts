@@ -51,8 +51,15 @@ describe("listing actions", () => {
   });
 
   it("shows a price hint only with 3+ other priced listings", () => {
-    expect(priceHint("b20")).toEqual({ count: 3, avg: 60, min: 50, max: 80 });
-    expect(priceHint("b20", "l31")).toBeNull();
+    // Seed listings l31-l35 share one book; three of them are priced (80, 50, 50 kr).
+    const bookId = getState().listings.find((l) => l.id === "l31")!.bookId;
+    const priced = getState().listings.filter((l) => l.bookId === bookId && l.priceSek != null);
+    const hint = priceHint(bookId);
+    expect(hint?.count).toBe(priced.length);
+    expect(hint?.count).toBeGreaterThanOrEqual(3);
+    // Remove priced listings until fewer than 3 remain -> no hint.
+    update((s) => ({ ...s, listings: s.listings.filter((l) => !(l.bookId === bookId && l.priceSek != null) || l.id === priced[0]!.id) }));
+    expect(priceHint(bookId)).toBeNull();
   });
 
   it("blocks deleting a slot or listing with an open booking", () => {

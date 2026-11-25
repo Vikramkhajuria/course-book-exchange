@@ -65,11 +65,11 @@ function ListingPage() {
           </div>
           <p className="text-sm text-muted-foreground">Pay in person when you meet. No payments in the app.</p>
           <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-            <dt className="font-semibold">Book</dt><dd><Link to="/books/$bookId" params={{ bookId: listing.bookId }} className="text-link">{book?.title}</Link>, {book?.edition} ed.</dd>
+            <dt className="font-semibold">Book</dt><dd><Link to="/books/$bookId" params={{ bookId: listing.bookId }} className="text-link">{book?.title}</Link>{book?.edition ? `, ${book.edition} ed.` : ""}</dd>
             <dt className="font-semibold">Authors</dt><dd>{book?.authors}</dd>
             <dt className="font-semibold">Edition owned</dt>
             <dd>
-              {listing.editionOwned}
+              {listing.editionOwned || "Not stated"}
               {otherEdition && (
                 <span className="ml-2 inline-flex items-center gap-1 rounded-sm border-l-4 border-warning bg-muted px-1.5 text-xs font-semibold">
                   <AlertTriangle className="h-3 w-3 text-warning" aria-hidden /> Different edition

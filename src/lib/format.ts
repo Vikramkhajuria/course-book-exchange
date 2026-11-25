@@ -44,5 +44,9 @@ export function stockholmDateInput(utcMs: number) {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(utcMs);
 }
 
+/** "Authors · 3rd ed." — leaves out parts HKR doesn't list (some books have no edition). */
+export const bookMeta = (authors: string | undefined, edition: string | undefined) =>
+  [authors, edition ? `${edition} ed.` : ""].filter(Boolean).join(" · ");
+
 /** Price label. No payments in the app: money is handled in person. */
 export const formatPrice = (sek: number | null) => (sek == null ? "Free" : `${sek} kr`);

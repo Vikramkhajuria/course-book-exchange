@@ -46,8 +46,9 @@ export const openListingCount = (userId: string) =>
 
 /** "8th", "8th ed.", "8th edition" and "8" all count as the same edition. */
 const normEdition = (e: string) => e.toLowerCase().replace(/edition|ed\.?/g, "").replace(/(st|nd|rd|th)\b/g, "").replace(/[^a-z0-9]/g, "");
+/** Only compares when both editions are known (some HKR books list no edition). */
 export const isDifferentEdition = (owned: string, bookEdition: string) =>
-  owned.trim() !== "" && normEdition(owned) !== normEdition(bookEdition);
+  owned.trim() !== "" && bookEdition.trim() !== "" && normEdition(owned) !== normEdition(bookEdition);
 
 /**
  * Average/min/max price of other priced listings of the same book (any status; free ones skipped).
@@ -90,8 +91,8 @@ export function checkDraft(d: ListingDraft): DraftErrors {
     e.price = `Enter a whole number from ${PRICE_MIN} to ${PRICE_MAX} kr.`;
   if (!(CONDITIONS as readonly string[]).includes(d.condition)) e.condition = "Choose the condition.";
   if (!d.markings) e.markings = "Choose how much the book is marked.";
-  if (!d.editionOwned.trim()) e.editionOwned = "Enter the edition you own.";
-  else if (d.editionOwned.trim().length > 20) e.editionOwned = "Keep the edition short, for example 8th.";
+  // Edition is optional: HKR doesn't list an edition for every book.
+  if (d.editionOwned.trim().length > 20) e.editionOwned = "Keep the edition short, for example 8th.";
   if (d.note.length > NOTE_MAX) e.note = `The note can be at most ${NOTE_MAX} characters.`;
   else {
     const contact = findContactInfo(d.note);

@@ -27,6 +27,8 @@ export const freeFutureSlots = (l: ListingView) => l.slots.filter((x) => !x.book
 export const me = () => currentUserId() ?? "";
 
 export const allCourses = () => getState().courses;
+/** Courses still given (ended ones stay reachable by direct link only). */
+export const activeCourses = () => getState().courses.filter((c) => !c.ended);
 export const getCourse = (code: string) => getState().courses.find((c) => c.code === code);
 export const getBook = (id: string) => getState().books.find((b) => b.id === id);
 export const getUser = (id: string) => getState().users.find((u) => u.id === id);
@@ -83,13 +85,13 @@ export const myBookingsAsSeller = () =>
 /** Users the signed-in user has blocked. */
 export const myBlockedUserIds = () => getState().blocks.filter((b) => b.blockerId === me()).map((b) => b.blockedId);
 
-/** Simple text search over course code/name and book title/author/ISBN. */
+/** Simple text search over course code/name and book title/author/ISBN. Ended courses are skipped. */
 export function search(q: string) {
   const s = q.trim().toLowerCase();
   if (!s) return { courses: [], books: [] };
   const st = getState();
   return {
-    courses: st.courses.filter((c) => c.code.toLowerCase().includes(s) || c.name.toLowerCase().includes(s)),
+    courses: activeCourses().filter((c) => c.code.toLowerCase().includes(s) || c.name.toLowerCase().includes(s)),
     books: st.books.filter(
       (b) => b.title.toLowerCase().includes(s) || b.authors.toLowerCase().includes(s) || b.isbn.includes(s),
     ),

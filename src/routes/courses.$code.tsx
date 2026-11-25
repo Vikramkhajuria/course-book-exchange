@@ -3,6 +3,7 @@ import { Page } from "@/components/app/AppShell";
 import { pageHead } from "@/components/app/head";
 import { booksForCourse, getCourse, listingsForBook, listingsForCourse } from "@/lib/sample-queries";
 import { useAppState } from "@/lib/store";
+import { bookMeta } from "@/lib/format";
 
 export const Route = createFileRoute("/courses/$code")({
   loader: ({ params }) => {
@@ -32,7 +33,7 @@ function CoursePage() {
           return (
             <li key={b.id}>
               <Link to="/books/$bookId" params={{ bookId: b.id }} className="flex items-center justify-between gap-4 rounded-md border bg-card p-4 shadow-card hover:border-primary-hover">
-                <span><span className="block font-semibold">{b.title}</span><span className="text-sm text-muted-foreground">{b.authors} · {b.edition} ed.</span></span>
+                <span><span className="block font-semibold">{b.title}</span><span className="text-sm text-muted-foreground">{bookMeta(b.authors, b.edition)}</span></span>
                 <span className="shrink-0 rounded-sm bg-muted px-2 py-1 text-sm font-semibold">{n} listing{n === 1 ? "" : "s"}</span>
               </Link>
             </li>

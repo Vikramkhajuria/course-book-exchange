@@ -1,5 +1,6 @@
 // Prototype store: all app state lives in the browser (localStorage). No backend, no network.
-// Seeded from src/data/sample.ts. React components read it with useStore(); writes go through
+// Seeded from real HKR courses/books (src/data/catalog.ts) + demo listings (src/data/seed.ts),
+// falling back to src/data/sample.ts. React components read it with useStore(); writes go through
 // update(), which saves to localStorage and notifies subscribers.
 //
 // SSR note: the server and the first client render both use fresh seed data, so hydration
@@ -7,6 +8,8 @@
 
 import { useSyncExternalStore } from "react";
 import * as sample from "@/data/sample";
+import { catalogBooks, catalogCourses, type Course } from "@/data/catalog";
+import { buildSeedListings } from "@/data/seed";
 import { applyTimeRules, LISTING_LIFETIME_MS } from "@/lib/rules";
 
 // ---------- Types ----------
@@ -108,7 +111,7 @@ export type AppState = {
   clockOffsetMs: number;
   currentUserId: string | null;
   users: StoreUser[];
-  courses: sample.Course[];
+  courses: Course[];
   books: sample.Book[];
   listings: StoreListing[];
   slots: StoreSlot[];
@@ -122,7 +125,9 @@ export type AppState = {
 // ---------- Seed ----------
 
 const STORAGE_KEY = "course-book-swap:prototype";
-const VERSION = 4; // 2: listings got expiresAt. 3: booking rules (fresh request time in seed). 4: notifications
+// 2: listings got expiresAt. 3: booking rules (fresh request time in seed). 4: notifications.
+// 5: real HKR courses/books and regenerated demo listings.
+const VERSION = 5;
 
 /** The sample data is written around this moment; a fresh seed starts the app clock here. */
 export const SAMPLE_NOW = "2026-11-25T13:00:00Z";
@@ -137,9 +142,14 @@ const legacyStatus: Record<sample.Booking["status"], BookingStatus> = {
   cancelled: "cancelled",
 };
 
-/** Builds a fresh state from sample.ts. Deep copies so the sample arrays are never mutated. */
+/**
+ * Builds a fresh state: courses/books from the HKR catalogue (src/data/catalog.ts, falls back to
+ * sample.ts), demo listings + bookings from src/data/seed.ts, users from sample.ts.
+ * Deep copies so the source arrays are never mutated. Also used by "Reset sample data".
+ */
 export function seedState(): AppState {
-  const bookings: StoreBooking[] = sample.bookings.map((b) => ({
+  const seed = buildSeedListings();
+  const bookings: StoreBooking[] = seed.bookings.map((b) => ({
     id: b.id,
     listingId: b.listingId,
     slotId: b.slotId,
@@ -168,9 +178,9 @@ export function seedState(): AppState {
       email: `${u.id.slice(2)}.demo@stud.hkr.se`,
       ...(programs[u.id] ? { program: programs[u.id] } : {}),
     })),
-    courses: sample.courses.map((c) => ({ ...c })),
-    books: sample.books.map((b) => ({ ...b, courseCodes: [...b.courseCodes] })),
-    listings: sample.listings.map((l) => ({
+    courses: catalogCourses.map((c) => ({ ...c })),
+    books: catalogBooks.map((b) => ({ ...b, courseCodes: [...b.courseCodes] })),
+    listings: seed.listings.map((l) => ({
       id: l.id,
       bookId: l.bookId,
       courseCode: l.courseCode,
@@ -179,7 +189,7 @@ export function seedState(): AppState {
       negotiable: false,
       condition: l.condition,
       description: l.description,
-      editionOwned: sample.books.find((b) => b.id === l.bookId)?.edition ?? "",
+      editionOwned: catalogBooks.find((b) => b.id === l.bookId)?.edition ?? "",
       note: "",
       createdAt: l.createdAt,
       expiresAt: new Date(Date.parse(l.createdAt) + LISTING_LIFETIME_MS).toISOString(),
@@ -187,11 +197,11 @@ export function seedState(): AppState {
     })),
     // Slots become their own collection. The sample "booked" flag is dropped:
     // a slot is taken only when a real booking points at it.
-    slots: sample.listings.flatMap((l) =>
+    slots: seed.listings.flatMap((l) =>
       l.slots.map((s) => ({ id: s.id, listingId: l.id, startsAt: s.startsAt, durationMin: 30 as const, place: s.place })),
     ),
     bookings,
-    messages: sample.bookings.flatMap((b) => b.messages.map((m) => ({ ...m, bookingId: b.id }))),
+    messages: seed.bookings.flatMap((b) => b.messages.map((m) => ({ ...m, bookingId: b.id }))),
     notifications: [],
     reports: [],
     blocks: sample.blockedUserIds.map((id) => ({ blockerId: "u-anna", blockedId: id, createdAt: "2026-11-20T10:00:00Z" })),

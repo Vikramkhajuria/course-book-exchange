@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { freeFutureSlots, getBook, getUser, type ListingView } from "@/lib/sample-queries";
-import { formatPrice } from "@/lib/format";
+import { bookMeta, formatPrice } from "@/lib/format";
 import { isDifferentEdition } from "@/lib/listings";
 
 /** White card summarising one listing. All text rendered as plain text. */
@@ -22,7 +22,7 @@ export function ListingCard({ listing }: { listing: ListingView }) {
         </span>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">
-        {book?.authors} · {listing.editionOwned || book?.edition} ed.
+        {bookMeta(book?.authors, listing.editionOwned || book?.edition)}
         {otherEdition && <span className="ml-2 rounded-sm border-l-4 border-warning bg-muted px-1.5 text-xs font-semibold text-foreground">Different edition</span>}
       </p>
       <p className="mt-2 text-sm">

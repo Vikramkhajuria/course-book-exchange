@@ -23,7 +23,7 @@ function BookPage() {
   const list = listingsForBook(book.id);
   return (
     <Page title={book.title}>
-      <p className="-mt-4 text-muted-foreground">{book.authors} · {book.edition} edition · ISBN {book.isbn}</p>
+      <p className="-mt-4 text-muted-foreground">{[book.authors, book.edition && `${book.edition} edition`, book.isbn && `ISBN ${book.isbn}`].filter(Boolean).join(" · ")}</p>
       <p className="mt-2 mb-6 text-sm">
         Used in:{" "}
         {book.courseCodes.map((c, i) => (

@@ -12,7 +12,8 @@ import {
   addSlot, checkDraft, checkSlot, createListing, draftFromListing, emptyDraft, MAX_OPEN_LISTINGS, openListingCount,
   removeSlot, updateListing, type DraftErrors, type ListingDraft,
 } from "@/lib/listings";
-import { allCourses, booksForCourse, getBook, getCourse, getListing, me } from "@/lib/sample-queries";
+import { bookMeta } from "@/lib/format";
+import { activeCourses, booksForCourse, getBook, getCourse, getListing, me } from "@/lib/sample-queries";
 import { newId, useAppState, useHydrated } from "@/lib/store";
 
 type Search = { edit?: string };
@@ -43,7 +44,8 @@ function NewListing() {
   const [slots, setSlots] = useState<EditorSlot[]>([]); // not saved until "Publish"
 
   const book = getBook(bookId);
-  const filtered = allCourses().filter((c) => `${c.code} ${c.name}`.toLowerCase().includes(courseFilter.toLowerCase()));
+  // Ended courses are not offered for new listings.
+  const filtered = activeCourses().filter((c) => `${c.code} ${c.name}`.toLowerCase().includes(courseFilter.toLowerCase()));
 
   if (openListingCount(me()) >= MAX_OPEN_LISTINGS) {
     return (
@@ -110,7 +112,7 @@ function NewListing() {
                 onClick={() => { setBookId(b.id); setDraft({ ...draft, editionOwned: b.edition }); }}
                 className={`block w-full min-h-11 rounded-md border p-3 text-left ${bookId === b.id ? "border-primary-hover bg-muted" : ""}`}
               >
-                <span className="block font-semibold">{b.title}</span><span className="text-sm text-muted-foreground">{b.authors} · {b.edition} ed.</span>
+                <span className="block font-semibold">{b.title}</span><span className="text-sm text-muted-foreground">{bookMeta(b.authors, b.edition)}</span>
               </button>
             ))}
           </div>

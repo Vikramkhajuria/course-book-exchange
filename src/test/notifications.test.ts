@@ -20,7 +20,9 @@ describe("notifications and simulated emails", () => {
   it("emails the seller about a new request with book, Stockholm time, place and nickname only", () => {
     book("u-omar", "s4-2");
     const [n] = inbox("u-lina", "request_new");
-    expect(n?.email?.subject).toBe("New request: Learning Web Design");
+    const l4 = getState().listings.find((l) => l.id === "l4")!;
+    const title = getState().books.find((b) => b.id === l4.bookId)!.title;
+    expect(n?.email?.subject).toBe(`New request: ${title}`);
     expect(n?.email?.body).toContain("15:00"); // Stockholm, not UTC 14:00
     expect(n?.email?.body).toContain("Café in building 7");
     expect(n?.email?.body).toContain("With: Omar");
