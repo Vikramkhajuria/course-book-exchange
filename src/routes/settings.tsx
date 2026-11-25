@@ -12,7 +12,8 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { getUser, me, myBlockedUserIds } from "@/lib/sample-queries";
-import { getState, setNickname, signOut, update } from "@/lib/store";
+import { unblockUser } from "@/lib/moderation";
+import { getState, setNickname, signOut } from "@/lib/store";
 import { NICKNAME_RULE } from "@/lib/validation";
 
 export const Route = createFileRoute("/settings")({
@@ -46,7 +47,7 @@ function Settings() {
   };
 
   const unblock = (id: string) => {
-    update((s) => ({ ...s, blocks: s.blocks.filter((b) => !(b.blockerId === me() && b.blockedId === id)) }));
+    unblockUser(me(), id);
     setBlocked(myBlockedUserIds());
   };
 

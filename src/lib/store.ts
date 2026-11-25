@@ -70,11 +70,16 @@ export type StoreBooking = {
   cancelledBy?: string;
   /** Post-meeting answers, keyed by user id. */
   handover: Record<string, HandoverAnswer>;
+  /** Timed messages already sent for this booking (so each is sent once). */
+  sent?: { reminder24h?: boolean; reminder2h?: boolean; handoverQuestion?: boolean };
 };
 export type StoreMessage = { id: string; bookingId: string; fromId: string; body: string; sentAt: string };
 export type StoreNotification = {
   id: string;
+  /** Recipient. */
   userId: string;
+  /** Event type, e.g. "request_new" (see notifications.ts). */
+  kind: string;
   title: string;
   body: string;
   createdAt: string;
@@ -117,7 +122,7 @@ export type AppState = {
 // ---------- Seed ----------
 
 const STORAGE_KEY = "course-book-swap:prototype";
-const VERSION = 3; // 2: listings got expiresAt. 3: booking rules (fresh request time in seed)
+const VERSION = 4; // 2: listings got expiresAt. 3: booking rules (fresh request time in seed). 4: notifications
 
 /** The sample data is written around this moment; a fresh seed starts the app clock here. */
 export const SAMPLE_NOW = "2026-11-25T13:00:00Z";
@@ -330,6 +335,17 @@ export function signInWithEmail(email: string): StoreUser {
 
 export function setNickname(userId: string, nickname: string) {
   update((s) => ({ ...s, users: s.users.map((u) => (u.id === userId ? { ...u, nickname } : u)) }));
+}
+
+/**
+ * Demo "fast-forward": moves the app's own clock (used by every rule) and applies the time rules
+ * at once, so expiries, reminders and handover questions appear immediately.
+ */
+export function advanceClock(ms: number) {
+  update((s) => {
+    const moved = { ...s, clockOffsetMs: s.clockOffsetMs + ms };
+    return applyTimeRules(moved, Date.now() + moved.clockOffsetMs);
+  });
 }
 
 /** Replaces everything with fresh sample data. Keeps the signed-in user if they still exist. */

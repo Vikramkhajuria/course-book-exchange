@@ -11,7 +11,8 @@ import { formatDate, formatDateTime, formatPrice, formatTimeRange } from "@/lib/
 import { requestBooking, whyCantBook } from "@/lib/bookings";
 import { isDifferentEdition } from "@/lib/listings";
 import { BOOK_MIN_LEAD_MS } from "@/lib/rules";
-import { freeFutureSlots, getBook, getCourse, getListing, getUser, me } from "@/lib/sample-queries";
+import { blockedWithMe, freeFutureSlots, getBook, getCourse, getListing, getUser, me } from "@/lib/sample-queries";
+import { BlockButton } from "@/components/app/BlockButton";
 import { now, useAppState, useHydrated } from "@/lib/store";
 
 /** Before a slot is chosen, only show reasons that apply to every slot (not "too soon" for one). */
@@ -46,6 +47,7 @@ function ListingPage() {
   const seller = getUser(listing.sellerId);
   const course = getCourse(listing.courseCode);
   const mine = listing.sellerId === me();
+  const blocked = !mine && blockedWithMe(listing.sellerId); // either direction
   const free = freeFutureSlots(listing);
   const otherEdition = book != null && isDifferentEdition(listing.editionOwned, book.edition);
   // Reason the current user can't request the chosen (or any free) slot, e.g. blocked or at the limit.
@@ -81,7 +83,12 @@ function ListingPage() {
             <dt className="font-semibold">Seller</dt><dd><Link to="/users/$userId" params={{ userId: listing.sellerId }} className="text-link">{seller?.nickname}</Link></dd>
           </dl>
           {listing.note && <p className="mt-4 whitespace-pre-line break-words">{listing.note}</p>}
-          {!mine && <div className="mt-4"><ReportLink type="listing" id={listing.id} /></div>}
+          {!mine && (
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <ReportLink type="listing" id={listing.id} />
+              <BlockButton userId={listing.sellerId} />
+            </div>
+          )}
         </section>
 
         {mine ? (
@@ -98,11 +105,13 @@ function ListingPage() {
             </ul>
             <div className="mt-4"><ListingActions listing={listing} /></div>
           </section>
-        ) : listing.status !== "active" ? (
+        ) : listing.status !== "active" || blocked ? (
           <section className="rounded-md border bg-card p-5 shadow-card">
             <h2 className="text-lg">Not available</h2>
             <p className="mt-2 text-muted-foreground">
-              {listing.status === "reserved" ? "Another student has booked this book." : "This listing is no longer available."}
+              {blocked
+                ? "You can't book with this user."
+                : listing.status === "reserved" ? "Another student has booked this book." : "This listing is no longer available."}
             </p>
           </section>
         ) : (

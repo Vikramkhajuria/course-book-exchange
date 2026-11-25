@@ -1,6 +1,6 @@
 // Prototype-only UI shown on every page: the "sample data" banner and the floating demo panel.
 import { useNavigate } from "@tanstack/react-router";
-import { FlaskConical, RotateCcw, UserRound } from "lucide-react";
+import { FlaskConical, Mail, RotateCcw, UserRound } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,12 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { DEMO_USER_IDS, resetSampleData, signInAs, useStore } from "@/lib/store";
+import { setEmailDrawerOpen } from "@/lib/email-drawer";
+import { formatDateTime } from "@/lib/format";
+import { advanceClock, DEMO_USER_IDS, resetSampleData, signInAs, useStore } from "@/lib/store";
+
+const HOUR = 3600_000;
+const FORWARD: [string, number][] = [["+1 hour", HOUR], ["+3 hours", 3 * HOUR], ["+1 day", 24 * HOUR]];
 
 export function PrototypeBanner() {
   return (
@@ -25,6 +30,7 @@ export function DemoPanel() {
   const [open, setOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const currentId = useStore((s) => s.currentUserId);
+  const offset = useStore((s) => s.clockOffsetMs);
   const users = useStore((s) => s.users);
   const current = users.find((u) => u.id === currentId);
   const demoUsers = DEMO_USER_IDS.map((id) => users.find((u) => u.id === id)).filter((u) => u != null);
@@ -66,7 +72,21 @@ export function DemoPanel() {
             ))}
           </div>
 
-          <Button size="sm" variant="outline" className="mt-4 w-full" onClick={() => { setOpen(false); setConfirmReset(true); }}>
+          {/* Moves the app's own clock: every rule (expiry, reminders, handover) uses it. */}
+          <p className="mt-4 text-sm font-semibold">Fast-forward time</p>
+          <p className="text-xs text-muted-foreground">App time: {formatDateTime(new Date(Date.now() + offset).toISOString())} (Stockholm)</p>
+          <div className="mt-1 grid grid-cols-3 gap-1">
+            {FORWARD.map(([label, ms]) => (
+              <Button key={label} size="sm" variant="outline" onClick={() => { advanceClock(ms); toast(`Time moved ${label}`); }}>
+                {label}
+              </Button>
+            ))}
+          </div>
+
+          <Button size="sm" variant="outline" className="mt-4 w-full" onClick={() => { setOpen(false); setEmailDrawerOpen(true); }}>
+            <Mail className="h-4 w-4" aria-hidden /> Simulated emails
+          </Button>
+          <Button size="sm" variant="outline" className="mt-2 w-full" onClick={() => { setOpen(false); setConfirmReset(true); }}>
             <RotateCcw className="h-4 w-4" aria-hidden /> Reset sample data
           </Button>
         </PopoverContent>

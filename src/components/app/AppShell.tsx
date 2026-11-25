@@ -2,6 +2,7 @@
 import { Link, Outlet } from "@tanstack/react-router";
 import { BookOpen, CalendarCheck, Home, PlusCircle, Settings } from "lucide-react";
 import type { ReactNode } from "react";
+import { NotificationBell } from "@/components/app/NotificationBell";
 
 const nav = [
   { to: "/", label: "Home", icon: Home },
@@ -20,18 +21,22 @@ export function AppShell({ children }: { children?: ReactNode }) {
             <span className="mr-2 inline-block h-3 w-3 rounded-sm bg-primary" aria-hidden />
             Course Book Swap
           </Link>
-          <nav aria-label="Main" className="hidden gap-1 md:flex">
-            {nav.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                activeOptions={{ exact: n.to === "/" }}
-                className="rounded-md px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted data-[status=active]:bg-primary"
-              >
-                {n.label}
-              </Link>
-            ))}
-          </nav>
+          <div className="flex items-center gap-1">
+            <nav aria-label="Main" className="hidden gap-1 md:flex">
+              {nav.map((n) => (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  activeOptions={{ exact: n.to === "/" }}
+                  className="rounded-md px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted data-[status=active]:bg-primary"
+                >
+                  {n.label}
+                </Link>
+              ))}
+            </nav>
+            {/* Shown on all screen sizes */}
+            <NotificationBell />
+          </div>
         </div>
       </header>
 

@@ -19,6 +19,7 @@ import "@fontsource/poppins/700.css";
 import appCss from "../styles.css?url";
 import { AppShell } from "@/components/app/AppShell";
 import { DemoPanel, PrototypeBanner } from "@/components/app/PrototypeChrome";
+import { EmailDrawer } from "@/components/app/EmailDrawer";
 import { Toaster } from "@/components/ui/sonner";
 import { getState, hydrateStore, useHydrated, useSessionKey } from "@/lib/store";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -160,6 +161,7 @@ function RootComponent() {
         <Fragment key={sessionKey}>{bare ? <Outlet /> : <AppShell />}</Fragment>
       </div>
       <DemoPanel />
+      <EmailDrawer />
       <Toaster />
     </QueryClientProvider>
   );

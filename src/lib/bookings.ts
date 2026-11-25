@@ -1,6 +1,7 @@
 // Booking rules + actions (Part C). Every action checks its own rules and returns an error
 // message (string) or null on success, so the UI can't bypass them. Times use the app clock.
 import { isOpenBooking } from "@/lib/listings";
+import { notify } from "@/lib/notifications";
 import {
   BOOK_MIN_LEAD_MS, CANCEL_CUTOFF_MS, decisionDeadlineMs,
 } from "@/lib/rules";
@@ -98,8 +99,12 @@ export function requestBooking(buyerId: string, slotId: string): { ok: true; id:
   const why = whyCantBook(buyerId, slotId);
   if (why) return { ok: false, error: why };
   const slot = getState().slots.find((x) => x.id === slotId)!;
-  const booking: StoreBooking = { id: newId("bk"), listingId: slot.listingId, slotId, buyerId, status: "requested", requestedAt: nowIso(), handover: {} };
-  update((s) => ({ ...s, bookings: [...s.bookings, booking] }));
+  const at = nowIso();
+  const booking: StoreBooking = { id: newId("bk"), listingId: slot.listingId, slotId, buyerId, status: "requested", requestedAt: at, handover: {} };
+  update((s) => {
+    const next = { ...s, bookings: [...s.bookings, booking] };
+    return notify(next, booking, bookingParts(booking, next).sellerId, "request_new", at);
+  });
   return { ok: true, id: booking.id };
 }
 
@@ -109,7 +114,8 @@ function pendingForSeller(sellerId: string, id: string): StoreBooking | string {
   if (!b || bookingParts(b).sellerId !== sellerId) return "Only the seller can answer this request.";
   if (b.status !== "requested") return "This request has already been answered.";
   if (now() >= decisionDeadline(b)) {
-    update((s) => setBooking(s, id, { status: "expired", decidedAt: nowIso() }));
+    const at = nowIso();
+    update((s) => notify(setBooking(s, id, { status: "expired", decidedAt: at }), b, b.buyerId, "request_expired", at));
     return "Too late: the time to answer has passed, so the request expired.";
   }
   return b;
@@ -120,18 +126,16 @@ export function acceptBooking(sellerId: string, id: string): string | null {
   const b = pendingForSeller(sellerId, id);
   if (typeof b === "string") return b;
   const at = nowIso();
+  const others = getState().bookings.filter((x) => x.listingId === b.listingId && x.id !== id && x.status === "requested");
   update((s) => {
-    const next = setBooking(s, id, { status: "accepted", decidedAt: at });
-    return setListingStatus(
-      {
-        ...next,
-        bookings: next.bookings.map((x) =>
-          x.listingId === b.listingId && x.id !== id && x.status === "requested" ? { ...x, status: "declined" as const, decidedAt: at } : x,
-        ),
-      },
-      b.listingId,
-      "reserved",
-    );
+    let next = setBooking(s, id, { status: "accepted", decidedAt: at });
+    next = notify(next, b, b.buyerId, "request_accepted", at);
+    // Other requests on the same listing are declined (and their buyers told).
+    for (const o of others) {
+      next = setBooking(next, o.id, { status: "declined", decidedAt: at });
+      next = notify(next, o, o.buyerId, "request_declined", at);
+    }
+    return setListingStatus(next, b.listingId, "reserved");
   });
   return null;
 }
@@ -139,7 +143,8 @@ export function acceptBooking(sellerId: string, id: string): string | null {
 export function declineBooking(sellerId: string, id: string): string | null {
   const b = pendingForSeller(sellerId, id);
   if (typeof b === "string") return b;
-  update((s) => setBooking(s, id, { status: "declined", decidedAt: nowIso() }));
+  const at = nowIso();
+  update((s) => notify(setBooking(s, id, { status: "declined", decidedAt: at }), b, b.buyerId, "request_declined", at));
   return null;
 }
 
@@ -150,11 +155,19 @@ export function cancelBooking(userId: string, id: string): string | null {
   if (!isOpenBooking(b.status)) return "This booking can't be cancelled anymore.";
   if (b.status === "requested" && b.buyerId !== userId) return "Decline the request instead.";
   if (!canCancel(b)) return "Bookings can only be cancelled up to 2 hours before the meeting.";
-  update((s) => {
-    const next = setBooking(s, id, { status: "cancelled", cancelledBy: userId, decidedAt: nowIso() });
-    return b.status === "accepted" ? setListingStatus(next, b.listingId, "active", "reserved") : next;
-  });
+  update((s) => cancelInState(s, b, userId, nowIso()));
   return null;
+}
+
+/**
+ * Cancels an open booking inside a state transform (no time check: callers decide).
+ * Frees a Reserved listing and tells the other person. Also used when blocking someone.
+ */
+export function cancelInState(s: AppState, b: StoreBooking, byUserId: string, at: string): AppState {
+  let next = setBooking(s, b.id, { status: "cancelled", cancelledBy: byUserId, decidedAt: at });
+  if (b.status === "accepted") next = setListingStatus(next, b.listingId, "active", "reserved");
+  const otherId = byUserId === b.buyerId ? bookingParts(b, s).sellerId : b.buyerId;
+  return notify(next, b, otherId, "booking_cancelled", at);
 }
 
 /**
@@ -205,7 +218,11 @@ export function sendMessage(userId: string, bookingId: string, body: string): st
   if (!canMessage(b)) return "Messages are open only while the booking is accepted.";
   const err = checkMessage(body);
   if (err) return err;
-  update((s) => ({ ...s, messages: [...s.messages, { id: newId("m"), bookingId, fromId: userId, body: body.trim(), sentAt: nowIso() }] }));
+  const at = nowIso();
+  const otherId = userId === b.buyerId ? bookingParts(b).sellerId : b.buyerId;
+  update((s) =>
+    notify({ ...s, messages: [...s.messages, { id: newId("m"), bookingId, fromId: userId, body: body.trim(), sentAt: at }] }, b, otherId, "new_message", at),
+  );
   return null;
 }
 

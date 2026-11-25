@@ -6,7 +6,9 @@ import { pageHead } from "@/components/app/head";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { getBook, getListing, getUser } from "@/lib/sample-queries";
+import { REPORT_DETAILS_MAX, REPORT_REASONS, reportTarget } from "@/lib/moderation";
+import { getBook, getListing, getUser, me } from "@/lib/sample-queries";
+import { useAppState } from "@/lib/store";
 
 type Search = { type: "listing" | "profile"; id: string };
 
@@ -19,9 +21,9 @@ export const Route = createFileRoute("/report")({
   component: Report,
 });
 
-const REASONS = ["Spam or scam", "Wrong or misleading information", "Offensive content", "Harassment", "Other"];
-
+/** Report form. Saved in the local store only (no one reviews it in the prototype). */
 function Report() {
+  useAppState(); // re-render on store changes
   const { type, id } = Route.useSearch();
   const router = useRouter();
   const [reason, setReason] = useState("");
@@ -33,16 +35,18 @@ function Report() {
       <p className="-mt-4 mb-6 text-muted-foreground">{target ?? "Unknown"}</p>
       <form className="max-w-xl space-y-4 rounded-md border bg-card p-5 shadow-card" onSubmit={(e) => {
         e.preventDefault();
-        toast("Sample only: report not sent yet.");
+        const err = reportTarget(me(), type, id, reason, details);
+        if (err) return void toast.error(err);
+        toast("Thanks. Your report is saved (prototype: no one reviews it).");
         router.history.back();
       }}>
         <fieldset className="space-y-2">
           <legend className="mb-2 font-semibold">Reason</legend>
-          {REASONS.map((r) => (
+          {REPORT_REASONS.map((r) => (
             <label key={r} className="flex min-h-11 items-center gap-3"><input type="radio" name="reason" value={r} checked={reason === r} onChange={() => setReason(r)} className="h-4 w-4" /> {r}</label>
           ))}
         </fieldset>
-        <div><Label htmlFor="details">Details (optional)</Label><Textarea id="details" maxLength={1000} value={details} onChange={(e) => setDetails(e.target.value)} /></div>
+        <div><Label htmlFor="details">Details (optional)</Label><Textarea id="details" maxLength={REPORT_DETAILS_MAX} value={details} onChange={(e) => setDetails(e.target.value)} /></div>
         <Button type="submit" size="lg" disabled={!reason}>Send report</Button>
       </form>
     </Page>

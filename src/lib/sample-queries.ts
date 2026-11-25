@@ -40,7 +40,15 @@ export const messagesFor = (bookingId: string) =>
     .messages.filter((m) => m.bookingId === bookingId)
     .sort((a, b) => a.sentAt.localeCompare(b.sentAt));
 
-export const activeListings = () => getState().listings.filter((l) => l.status === "active").map(toListing);
+/** A block in either direction between the signed-in user and this user. */
+export const blockedWithMe = (userId: string) =>
+  getState().blocks.some((b) => (b.blockerId === me() && b.blockedId === userId) || (b.blockerId === userId && b.blockedId === me()));
+
+/** Active listings for browsing. Listings from users blocked in either direction are hidden. */
+export const activeListings = () =>
+  getState()
+    .listings.filter((l) => l.status === "active" && !blockedWithMe(l.sellerId))
+    .map(toListing);
 export const listingsForCourse = (code: string) => activeListings().filter((l) => l.courseCode === code);
 export const listingsForBook = (bookId: string) => activeListings().filter((l) => l.bookId === bookId);
 export const booksForCourse = (code: string) => getState().books.filter((b) => b.courseCodes.includes(code));
