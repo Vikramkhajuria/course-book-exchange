@@ -1,0 +1,44 @@
+# Weekly sync of HKR courses and literature into src/data/hkr-courses.json.
+# Commits only that file, and only when it changed. The script itself refuses to
+# overwrite the file if fewer than 50% of courses could be fetched (the job then fails).
+name: Sync HKR courses
+
+on:
+  schedule:
+    - cron: "0 6 * * 6" # every Saturday 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-hkr
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # No npm install needed: the script only uses Node built-ins.
+      - name: Sync courses from hkr.se
+        run: node scripts/sync-hkr.mjs
+
+      - name: Commit the JSON if it changed
+        run: |
+          FILE=src/data/hkr-courses.json
+          if [ -z "$(git status --porcelain -- "$FILE")" ]; then
+            echo "No changes to $FILE."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$FILE"
+          git commit -m "Sync HKR courses ($(date -u +%Y-%m-%d))"
+          git push
