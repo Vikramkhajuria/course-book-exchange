@@ -19,6 +19,7 @@ export type BookingStatus =
   | "expired" // seller did not answer in time
   | "cancelled"
   | "completed" // both said "Handover done"
+  | "missed" // both said "I could not come"
   | "review"; // a no-show claim or conflicting answers
 export type HandoverAnswer = "done" | "i_could_not_come" | "other_no_show";
 
@@ -65,6 +66,8 @@ export type StoreBooking = {
   status: BookingStatus;
   requestedAt: string;
   decidedAt?: string;
+  /** Who cancelled (buyer or seller), when status is "cancelled". */
+  cancelledBy?: string;
   /** Post-meeting answers, keyed by user id. */
   handover: Record<string, HandoverAnswer>;
 };
@@ -114,7 +117,7 @@ export type AppState = {
 // ---------- Seed ----------
 
 const STORAGE_KEY = "course-book-swap:prototype";
-const VERSION = 2; // 2: listings got expiresAt
+const VERSION = 3; // 2: listings got expiresAt. 3: booking rules (fresh request time in seed)
 
 /** The sample data is written around this moment; a fresh seed starts the app clock here. */
 export const SAMPLE_NOW = "2026-11-25T13:00:00Z";
@@ -137,7 +140,12 @@ export function seedState(): AppState {
     slotId: b.slotId,
     buyerId: b.buyerId,
     status: legacyStatus[b.status],
-    requestedAt: b.messages[0]?.sentAt ?? "2026-11-24T08:00:00Z",
+    // A pending sample request was made 2 hours before the sample moment, so the seller still
+    // has time to answer in the demo. Others use their first message time.
+    requestedAt:
+      b.status === "pending"
+        ? new Date(Date.parse(SAMPLE_NOW) - 2 * 3600_000).toISOString()
+        : (b.messages[0]?.sentAt ?? "2026-11-24T08:00:00Z"),
     handover: {},
   }));
   // A listing with an accepted booking is Reserved (same rule as Part C).

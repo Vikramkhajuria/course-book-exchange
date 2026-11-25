@@ -2,8 +2,7 @@
 // instead of the hard-coded arrays.
 //
 // Listings are returned as ListingView (store listing + its slots, sorted, with a derived
-// "booked" flag). Bookings still use the old screen shape until Part C.
-import type { Booking } from "@/data/sample";
+// "booked" flag). Bookings are returned as stored.
 import { isOpenBooking } from "@/lib/listings";
 import { currentUserId, getState, now, type StoreBooking, type StoreListing, type StoreSlot } from "@/lib/store";
 
@@ -24,21 +23,6 @@ function toListing(l: StoreListing): ListingView {
 /** Slots a buyer could still pick: not booked and not in the past (app clock). */
 export const freeFutureSlots = (l: ListingView) => l.slots.filter((x) => !x.booked && Date.parse(x.startsAt) > now());
 
-/** Store booking -> old screen shape (old status names, embedded messages). */
-function toBooking(b: StoreBooking): Booking {
-  const status = b.status === "accepted" ? "confirmed" : b.status === "requested" ? "pending" : "cancelled";
-  return {
-    id: b.id,
-    listingId: b.listingId,
-    slotId: b.slotId,
-    buyerId: b.buyerId,
-    status,
-    messages: getState()
-      .messages.filter((m) => m.bookingId === b.id)
-      .map(({ id, fromId, body, sentAt }) => ({ id, fromId, body, sentAt })),
-  };
-}
-
 /** Id of the signed-in demo user ("" when signed out, which matches nothing). */
 export const me = () => currentUserId() ?? "";
 
@@ -50,10 +34,11 @@ export function getListing(id: string) {
   const l = getState().listings.find((x) => x.id === id);
   return l && toListing(l);
 }
-export function getBooking(id: string) {
-  const b = getState().bookings.find((x) => x.id === id);
-  return b && toBooking(b);
-}
+export const getBooking = (id: string): StoreBooking | undefined => getState().bookings.find((x) => x.id === id);
+export const messagesFor = (bookingId: string) =>
+  getState()
+    .messages.filter((m) => m.bookingId === bookingId)
+    .sort((a, b) => a.sentAt.localeCompare(b.sentAt));
 
 export const activeListings = () => getState().listings.filter((l) => l.status === "active").map(toListing);
 export const listingsForCourse = (code: string) => activeListings().filter((l) => l.courseCode === code);
@@ -79,11 +64,13 @@ export const myListings = () =>
     .listings.filter((l) => l.sellerId === me())
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .map(toListing);
-export const myBookingsAsBuyer = () => getState().bookings.filter((b) => b.buyerId === me()).map(toBooking);
+/** Newest request first. */
+const byRequested = (a: StoreBooking, b: StoreBooking) => b.requestedAt.localeCompare(a.requestedAt);
+export const myBookingsAsBuyer = () => getState().bookings.filter((b) => b.buyerId === me()).sort(byRequested);
 export const myBookingsAsSeller = () =>
   getState()
     .bookings.filter((b) => getState().listings.find((l) => l.id === b.listingId)?.sellerId === me())
-    .map(toBooking);
+    .sort(byRequested);
 
 /** Users the signed-in user has blocked. */
 export const myBlockedUserIds = () => getState().blocks.filter((b) => b.blockerId === me()).map((b) => b.blockedId);

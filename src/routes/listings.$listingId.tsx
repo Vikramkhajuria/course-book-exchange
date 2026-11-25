@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AlertTriangle } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -8,9 +8,14 @@ import { ReportLink } from "@/components/app/ReportLink";
 import { pageHead } from "@/components/app/head";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatDateTime, formatPrice, formatTimeRange } from "@/lib/format";
+import { requestBooking, whyCantBook } from "@/lib/bookings";
 import { isDifferentEdition } from "@/lib/listings";
+import { BOOK_MIN_LEAD_MS } from "@/lib/rules";
 import { freeFutureSlots, getBook, getCourse, getListing, getUser, me } from "@/lib/sample-queries";
-import { useAppState, useHydrated } from "@/lib/store";
+import { now, useAppState, useHydrated } from "@/lib/store";
+
+/** Before a slot is chosen, only show reasons that apply to every slot (not "too soon" for one). */
+const generalBlocker = (why: string | null) => (why && !why.startsWith("Choose a time") ? why : null);
 
 export const Route = createFileRoute("/listings/$listingId")({
   // No notFound() here: listings created in this browser only exist in localStorage, which the
@@ -25,6 +30,7 @@ function ListingPage() {
   const hydrated = useHydrated();
   const { listingId } = Route.useParams();
   const listing = getListing(listingId);
+  const navigate = useNavigate();
   const [slot, setSlot] = useState<string | null>(null);
 
   if (!listing) {
@@ -42,6 +48,9 @@ function ListingPage() {
   const mine = listing.sellerId === me();
   const free = freeFutureSlots(listing);
   const otherEdition = book != null && isDifferentEdition(listing.editionOwned, book.edition);
+  // Reason the current user can't request the chosen (or any free) slot, e.g. blocked or at the limit.
+  const firstFree = free[0];
+  const blocker = mine ? null : slot ? whyCantBook(me(), slot) : firstFree ? generalBlocker(whyCantBook(me(), firstFree.id)) : null;
 
   return (
     <Page title={book?.title ?? "Listing"}>
@@ -102,20 +111,37 @@ function ListingPage() {
             {free.length === 0 ? <p className="mt-2 text-muted-foreground">No free slots right now.</p> : (
               <fieldset className="mt-3 space-y-2">
                 <legend className="sr-only">Choose a time slot</legend>
-                {free.map((s) => (
-                  <label key={s.id} className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-md border p-3 ${slot === s.id ? "border-primary-hover bg-muted" : ""}`}>
-                    <input type="radio" name="slot" value={s.id} checked={slot === s.id} onChange={() => setSlot(s.id)} className="mt-1 h-4 w-4 accent-[var(--link)]" />
-                    <span>
-                      <span className="block font-semibold">{formatDateTime(s.startsAt)}</span>
-                      <span className="text-sm text-muted-foreground">{formatTimeRange(s.startsAt, s.durationMin)} · {s.place}</span>
-                    </span>
-                  </label>
-                ))}
+                {free.map((s) => {
+                  const tooSoon = Date.parse(s.startsAt) - now() < BOOK_MIN_LEAD_MS;
+                  return (
+                    <label key={s.id} className={`flex min-h-11 items-start gap-3 rounded-md border p-3 ${tooSoon ? "opacity-60" : "cursor-pointer"} ${slot === s.id ? "border-primary-hover bg-muted" : ""}`}>
+                      <input type="radio" name="slot" value={s.id} checked={slot === s.id} disabled={tooSoon} onChange={() => setSlot(s.id)} className="mt-1 h-4 w-4 accent-[var(--link)]" />
+                      <span>
+                        <span className="block font-semibold">{formatDateTime(s.startsAt)}</span>
+                        <span className="text-sm text-muted-foreground">{formatTimeRange(s.startsAt, s.durationMin)} · {s.place}{tooSoon && " · Too soon to book"}</span>
+                      </span>
+                    </label>
+                  );
+                })}
               </fieldset>
             )}
-            <Button size="lg" className="mt-4 w-full" disabled={!slot} onClick={() => toast("Booking comes in the next step (Part C).")}>
-              Book this time
+            {/* Show why booking isn't possible (blocked, limit, too soon...), checked for the chosen slot. */}
+            {blocker && <p role="alert" className="mt-3 text-sm font-semibold text-error-text">{blocker}</p>}
+            <Button
+              size="lg"
+              className="mt-4 w-full"
+              disabled={!slot || blocker != null}
+              onClick={() => {
+                if (!slot) return;
+                const res = requestBooking(me(), slot);
+                if (!res.ok) return void toast.error(res.error);
+                toast("Request sent. The seller has up to 24 hours to answer.");
+                navigate({ to: "/bookings/$bookingId", params: { bookingId: res.id } });
+              }}
+            >
+              Request this time
             </Button>
+            <p className="mt-2 text-sm text-muted-foreground">Times must be at least 3 hours from now. You pay in person when you meet.</p>
           </section>
         )}
       </div>
