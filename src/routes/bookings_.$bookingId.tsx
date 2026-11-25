@@ -4,9 +4,9 @@ import { Page } from "@/components/app/AppShell";
 import { pageHead } from "@/components/app/head";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { CURRENT_USER_ID, type Message } from "@/data/sample";
+import type { Message } from "@/data/sample";
 import { formatDateTime } from "@/lib/format";
-import { getBook, getBooking, getListing, getUser } from "@/lib/sample-queries";
+import { getBook, getBooking, getListing, getUser, me } from "@/lib/sample-queries";
 
 export const Route = createFileRoute("/bookings_/$bookingId")({
   loader: ({ params }) => {
@@ -30,7 +30,7 @@ function Messages() {
       <ul className="space-y-3">
         {msgs.length === 0 && <li className="text-muted-foreground">No messages yet.</li>}
         {msgs.map((m) => {
-          const mine = m.fromId === CURRENT_USER_ID;
+          const mine = m.fromId === me();
           return (
             <li key={m.id} className={`max-w-[85%] rounded-md border p-3 shadow-card ${mine ? "ml-auto bg-muted" : "bg-card"}`}>
               <p className="text-xs text-muted-foreground">{mine ? "You" : getUser(m.fromId)?.nickname} · {formatDateTime(m.sentAt)}</p>
@@ -42,7 +42,7 @@ function Messages() {
       <form className="mt-6 space-y-2" onSubmit={(e) => {
         e.preventDefault();
         if (!text.trim()) return;
-        setMsgs([...msgs, { id: crypto.randomUUID(), fromId: CURRENT_USER_ID, body: text.trim(), sentAt: new Date().toISOString() }]);
+        setMsgs([...msgs, { id: crypto.randomUUID(), fromId: me(), body: text.trim(), sentAt: new Date().toISOString() }]);
         setText("");
       }}>
         <label htmlFor="msg" className="sr-only">Message</label>

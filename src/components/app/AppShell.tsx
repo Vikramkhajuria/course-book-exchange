@@ -13,7 +13,7 @@ const nav = [
 
 export function AppShell({ children }: { children?: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex flex-1 flex-col">
       <header className="border-b bg-card">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
           <Link to="/" className="font-heading text-lg font-bold text-foreground">

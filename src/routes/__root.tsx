@@ -9,7 +9,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { Fragment, useEffect, type ReactNode } from "react";
 
 import "@fontsource/open-sans/400.css";
 import "@fontsource/open-sans/600.css";
@@ -18,7 +18,9 @@ import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
 import appCss from "../styles.css?url";
 import { AppShell } from "@/components/app/AppShell";
+import { DemoPanel, PrototypeBanner } from "@/components/app/PrototypeChrome";
 import { Toaster } from "@/components/ui/sonner";
+import { getState, hydrateStore, useHydrated, useSessionKey } from "@/lib/store";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -120,16 +122,44 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Pages that work without signing in. */
+const PUBLIC_PATHS = new Set(["/login", "/privacy", "/terms"]);
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
   // Login and nickname setup are shown without the app navigation.
   const pathname = useRouterState({ select: (st) => st.location.pathname });
   const bare = pathname === "/login" || pathname === "/welcome";
 
+  // Prototype store: load saved data from localStorage once, after the first render.
+  useEffect(() => hydrateStore(), []);
+  const hydrated = useHydrated();
+  const sessionKey = useSessionKey();
+
+  // When saved data loads, the user switches or data is reset: re-run route loaders.
+  useEffect(() => {
+    void router.invalidate();
+  }, [sessionKey, router]);
+
+  // Simulated auth guard: signed-out users go to /login, users without a nickname to /welcome.
+  useEffect(() => {
+    if (!hydrated) return;
+    const s = getState();
+    const user = s.users.find((u) => u.id === s.currentUserId);
+    if (!user && !PUBLIC_PATHS.has(pathname)) void router.navigate({ to: "/login", replace: true });
+    else if (user && !user.nickname && pathname !== "/welcome") void router.navigate({ to: "/welcome", replace: true });
+  }, [hydrated, sessionKey, pathname, router]);
+
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      {bare ? <Outlet /> : <AppShell />}
+      <div className="flex min-h-screen flex-col">
+        <PrototypeBanner />
+        {/* Keyed so screens that read the store directly remount on user switch / reset. */}
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Fragment key={sessionKey}>{bare ? <Outlet /> : <AppShell />}</Fragment>
+      </div>
+      <DemoPanel />
       <Toaster />
     </QueryClientProvider>
   );
