@@ -7,6 +7,7 @@
 
 import { useSyncExternalStore } from "react";
 import * as sample from "@/data/sample";
+import { applyTimeRules, LISTING_LIFETIME_MS } from "@/lib/rules";
 
 // ---------- Types ----------
 
@@ -45,6 +46,8 @@ export type StoreListing = {
   /** Optional free-text note, max 300 chars (validated in Part B). */
   note: string;
   createdAt: string;
+  /** An Active listing turns Expired at this time (see rules.ts). Renewing moves it forward. */
+  expiresAt: string;
   status: ListingStatus;
 };
 export type StoreSlot = {
@@ -111,7 +114,7 @@ export type AppState = {
 // ---------- Seed ----------
 
 const STORAGE_KEY = "course-book-swap:prototype";
-const VERSION = 1;
+const VERSION = 2; // 2: listings got expiresAt
 
 /** The sample data is written around this moment; a fresh seed starts the app clock here. */
 export const SAMPLE_NOW = "2026-11-25T13:00:00Z";
@@ -166,6 +169,7 @@ export function seedState(): AppState {
       editionOwned: sample.books.find((b) => b.id === l.bookId)?.edition ?? "",
       note: "",
       createdAt: l.createdAt,
+      expiresAt: new Date(Date.parse(l.createdAt) + LISTING_LIFETIME_MS).toISOString(),
       status: reservedIds.has(l.id) ? "reserved" : l.status,
     })),
     // Slots become their own collection. The sample "booked" flag is dropped:
@@ -226,10 +230,12 @@ export function update(fn: (s: AppState) => AppState) {
 /** Loads saved state from localStorage once, after the first client render. */
 export function hydrateStore() {
   if (hydrated || typeof window === "undefined") return;
-  state = load() ?? state;
+  state = applyTimeRules(load() ?? state, now());
   hydrated = true;
   save();
   emit();
+  // Re-check time-based rules (expiry etc.) every 30 seconds of real time.
+  window.setInterval(runTimeRules, 30_000);
   // Keep several open tabs in sync.
   window.addEventListener("storage", (e) => {
     if (e.key !== STORAGE_KEY) return;
@@ -253,6 +259,15 @@ export function useStore<T>(select: (s: AppState) => T): T {
     () => select(state),
     () => select(state),
   );
+}
+
+/** Whole state; a component calling this re-renders on every store change (simple and fine at this size). */
+export const useAppState = () => useStore((s) => s);
+
+/** Applies time-based rules (rules.ts) at the app clock's current time. Only saves if something changed. */
+export function runTimeRules() {
+  const next = applyTimeRules(state, now());
+  if (next !== state) update(() => next);
 }
 
 /** True once saved data has been loaded (use it to avoid redirecting too early). */

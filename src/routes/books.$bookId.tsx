@@ -3,6 +3,7 @@ import { Page } from "@/components/app/AppShell";
 import { ListingCard } from "@/components/app/ListingCard";
 import { pageHead } from "@/components/app/head";
 import { getBook, getCourse, listingsForBook } from "@/lib/sample-queries";
+import { useAppState } from "@/lib/store";
 
 export const Route = createFileRoute("/books/$bookId")({
   loader: ({ params }) => {
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/books/$bookId")({
 
 /** All listings for this book, across every course that uses it. */
 function BookPage() {
+  useAppState(); // re-render on store changes
   const { book } = Route.useLoaderData();
   const list = listingsForBook(book.id);
   return (

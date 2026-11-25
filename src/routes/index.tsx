@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { ListingCard } from "@/components/app/ListingCard";
 import { pageHead } from "@/components/app/head";
 import { newestListings, popularCourses, search } from "@/lib/sample-queries";
+import { useAppState } from "@/lib/store";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("Find your course books", "Search HKR courses and books, and find used course books from other students."),
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  useAppState(); // re-render on store changes
   const [q, setQ] = useState("");
   const [submitted, setSubmitted] = useState("");
   const results = search(submitted);

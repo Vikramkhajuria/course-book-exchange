@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import type { Listing } from "@/data/sample";
-import { getBook, getUser } from "@/lib/sample-queries";
+import { freeFutureSlots, getBook, getUser, type ListingView } from "@/lib/sample-queries";
 import { formatPrice } from "@/lib/format";
+import { isDifferentEdition } from "@/lib/listings";
 
 /** White card summarising one listing. All text rendered as plain text. */
-export function ListingCard({ listing }: { listing: Listing }) {
+export function ListingCard({ listing }: { listing: ListingView }) {
   const book = getBook(listing.bookId);
   const seller = getUser(listing.sellerId);
-  const freeSlots = listing.slots.filter((s) => !s.booked).length;
+  const freeSlots = freeFutureSlots(listing).length;
+  const otherEdition = book != null && isDifferentEdition(listing.editionOwned, book.edition);
   return (
     <Link
       to="/listings/$listingId"
@@ -20,9 +21,13 @@ export function ListingCard({ listing }: { listing: Listing }) {
           {formatPrice(listing.priceSek)}
         </span>
       </div>
-      <p className="mt-1 text-sm text-muted-foreground">{book?.authors} · {book?.edition} ed.</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {book?.authors} · {listing.editionOwned || book?.edition} ed.
+        {otherEdition && <span className="ml-2 rounded-sm border-l-4 border-warning bg-muted px-1.5 text-xs font-semibold text-foreground">Different edition</span>}
+      </p>
       <p className="mt-2 text-sm">
         {listing.courseCode} · {listing.condition} · {seller?.nickname}
+        {listing.negotiable && " · Negotiable"}
       </p>
       <p className="mt-1 text-sm text-muted-foreground">{freeSlots} free time slot{freeSlots === 1 ? "" : "s"}</p>
     </Link>

@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Page } from "@/components/app/AppShell";
 import { pageHead } from "@/components/app/head";
 import { booksForCourse, getCourse, listingsForBook, listingsForCourse } from "@/lib/sample-queries";
+import { useAppState } from "@/lib/store";
 
 export const Route = createFileRoute("/courses/$code")({
   loader: ({ params }) => {
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/courses/$code")({
 });
 
 function CoursePage() {
+  useAppState(); // re-render on store changes
   const { course } = Route.useLoaderData();
   const books = booksForCourse(course.code);
   const total = listingsForCourse(course.code).length;

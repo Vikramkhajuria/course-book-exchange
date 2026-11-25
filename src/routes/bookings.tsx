@@ -5,6 +5,7 @@ import { pageHead } from "@/components/app/head";
 import type { Booking } from "@/data/sample";
 import { formatDateTime, formatPrice } from "@/lib/format";
 import { getBook, getListing, getUser, myBookingsAsBuyer, myBookingsAsSeller } from "@/lib/sample-queries";
+import { useAppState } from "@/lib/store";
 
 export const Route = createFileRoute("/bookings")({
   head: () => pageHead("My bookings", "Your meetings as a buyer and as a seller."),
@@ -33,6 +34,7 @@ function BookingRow({ b, role }: { b: Booking; role: "buyer" | "seller" }) {
 }
 
 function Bookings() {
+  useAppState(); // re-render on store changes
   return (
     <Page title="My bookings">
       <section>

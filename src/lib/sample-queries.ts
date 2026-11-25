@@ -1,38 +1,28 @@
 // Lookup helpers used by the screens. They now read from the localStorage store (src/lib/store.ts)
 // instead of the hard-coded arrays.
 //
-// Part A keeps the old return shapes (Listing with embedded slots, Booking with embedded messages)
-// so the existing screens work unchanged. Later parts move screens to the store types directly.
-import type { Booking, Listing } from "@/data/sample";
-import { currentUserId, getState, type StoreBooking, type StoreListing } from "@/lib/store";
+// Listings are returned as ListingView (store listing + its slots, sorted, with a derived
+// "booked" flag). Bookings still use the old screen shape until Part C.
+import type { Booking } from "@/data/sample";
+import { isOpenBooking } from "@/lib/listings";
+import { currentUserId, getState, now, type StoreBooking, type StoreListing, type StoreSlot } from "@/lib/store";
 
-/** Booking statuses that keep a slot taken. */
-const OPEN_BOOKING = new Set(["requested", "accepted"]);
+export type SlotView = StoreSlot & { booked: boolean };
+export type ListingView = StoreListing & { slots: SlotView[] };
 
-/** Store listing -> old screen shape, with slots and a derived "booked" flag. */
-function toListing(l: StoreListing): Listing {
+function toListing(l: StoreListing): ListingView {
   const s = getState();
   return {
-    id: l.id,
-    bookId: l.bookId,
-    courseCode: l.courseCode,
-    sellerId: l.sellerId,
-    priceSek: l.priceSek,
-    condition: l.condition,
-    description: l.description,
-    createdAt: l.createdAt,
-    // Old screens only know active/reserved; sold/expired listings are filtered out of browse views.
-    status: l.status === "active" ? "active" : "reserved",
+    ...l,
     slots: s.slots
       .filter((x) => x.listingId === l.id)
-      .map((x) => ({
-        id: x.id,
-        startsAt: x.startsAt,
-        place: x.place,
-        booked: s.bookings.some((b) => b.slotId === x.id && OPEN_BOOKING.has(b.status)),
-      })),
+      .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
+      .map((x) => ({ ...x, booked: s.bookings.some((b) => b.slotId === x.id && isOpenBooking(b.status)) })),
   };
 }
+
+/** Slots a buyer could still pick: not booked and not in the past (app clock). */
+export const freeFutureSlots = (l: ListingView) => l.slots.filter((x) => !x.booked && Date.parse(x.startsAt) > now());
 
 /** Store booking -> old screen shape (old status names, embedded messages). */
 function toBooking(b: StoreBooking): Booking {
@@ -79,11 +69,16 @@ export function popularCourses(limit = 6) {
     .slice(0, limit);
 }
 
-export function newestListings(limit = 8): Listing[] {
+export function newestListings(limit = 8): ListingView[] {
   return [...activeListings()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, limit);
 }
 
-export const myListings = () => getState().listings.filter((l) => l.sellerId === me()).map(toListing);
+/** All of my listings, newest first, any status. */
+export const myListings = () =>
+  getState()
+    .listings.filter((l) => l.sellerId === me())
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .map(toListing);
 export const myBookingsAsBuyer = () => getState().bookings.filter((b) => b.buyerId === me()).map(toBooking);
 export const myBookingsAsSeller = () =>
   getState()
