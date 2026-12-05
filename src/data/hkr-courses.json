@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T15:14:31.645Z",
+  "generatedAt": "2026-12-05T15:21:16.837Z",
   "courses": [
     {
       "code": "3FOR012",
@@ -1431,7 +1431,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "DA598B",
       "books": [
         {
           "title": "Generative Deep Learning - Teaching Machines to Paint, Write, Compose, and Play",
@@ -1521,7 +1521,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "DA576A",
       "books": [
         {
           "title": "Python Crash Course: A Hands-On, Project-Based Introduction to Programming",
@@ -2287,15 +2287,15 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "FE7014",
+      "replacedBy": "",
       "books": [
         {
           "title": "Fundamentals of strategy",
-          "authors": "Whittington, Richard, Angwin, Duncan, Regnér, Patrick, Johnson, Gerry & Scholes, Kevan",
-          "year": "2024",
-          "isbn": "9781292731674",
+          "authors": "Whittington, Richard, Regnér, Patrick, Angwin, Duncan, Hautz, J., Johnson, Gerry, & Scholes, Kevan",
+          "year": "2027",
+          "isbn": "",
           "publisher": "Pearson",
-          "edition": "6"
+          "edition": "7"
         }
       ]
     },
@@ -6193,7 +6193,7 @@
       "credits": "30 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "KR1006",
       "books": [
         {
           "title": "Moment 1",
@@ -6405,7 +6405,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "KR1202",
       "books": [
         {
           "title": "Moment 1",
@@ -7857,7 +7857,7 @@
       "credits": "30 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "LFB34U",
       "books": [
         {
           "title": "Våra livsmedel från jord till bord: en bok i råvarukunskap",
@@ -7995,7 +7995,7 @@
       "credits": "30 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "LFB39U",
       "books": [
         {
           "title": "Våra livsmedel från jord till bord: en bok i råvarukunskap",
@@ -8125,7 +8125,7 @@
       "credits": "45 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "LFB44U",
       "books": [
         {
           "title": "Våra livsmedel från jord till bord: en bok i råvarukunskap",
@@ -11669,7 +11669,7 @@
       "credits": "30 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "PS1044",
       "books": [
         {
           "title": "Moment 1",
@@ -12352,12 +12352,126 @@
       ]
     },
     {
+      "code": "SFF10U",
+      "name": "Språk-, läs- och skrivdidaktisk fördjupning för undervisning i förskoleklass och årskurs 1–3 utifrån första- och andraspråksperspektiv",
+      "credits": "7,5 hp",
+      "level": "Avancerad nivå",
+      "ended": false,
+      "replacedBy": "",
+      "books": [
+        {
+          "title": "Att främja läsutveckling i svenska som andraspråk: undervisning och tidiga insatser",
+          "authors": "Egerhag, Helén",
+          "year": "2023",
+          "isbn": "",
+          "publisher": "Växjö: Linnaeus University Press",
+          "edition": ""
+        },
+        {
+          "title": "Lära barn att läsa",
+          "authors": "Elbro, Carsten, Eriksson, Jessica, Fridolfsson, Inger, Frylmark, Astrid, Grönvall Fransson, Camilla, Gustafson, Stefan, Hallin, Anna Eva, Hellman, Christina, Herkner, Birgitta, Häggström, Ingrid, Ingvar, Martin, Jacobson, Christer mfl.",
+          "year": "2025",
+          "isbn": "",
+          "publisher": "Stockholm: LegiLexi Stiftelse",
+          "edition": "4"
+        },
+        {
+          "title": "Tidig läsundervisning med ljudningsmetoden: Phonics på svenska",
+          "authors": "Fälth, Linda & Hallin, Anna Eva",
+          "year": "2025",
+          "isbn": "",
+          "publisher": "Malmö: Gleerups",
+          "edition": "1"
+        },
+        {
+          "title": "Stärk språket, stärk lärandet: språk- och kunskapsutvecklande arbetssätt för och med andraspråkselever i klassrummet",
+          "authors": "Gibbons, Pauline",
+          "year": "2018",
+          "isbn": "",
+          "publisher": "Lund: Studentlitteratur",
+          "edition": "5"
+        },
+        {
+          "title": "Effective vocabulary instruction fosters knowing words, using words, and understanding how words work",
+          "authors": "McKeown, Margaret G.",
+          "year": "2019",
+          "isbn": "",
+          "publisher": "Language, Speech, and Hearing Services in Schools, 50(4), 466–476",
+          "edition": ""
+        },
+        {
+          "title": "Is it worth teaching vocabulary?",
+          "authors": "Nation, Paul",
+          "year": "2021",
+          "isbn": "",
+          "publisher": "TESOL Journal, 12(4), 1–9",
+          "edition": ""
+        },
+        {
+          "title": "Så minskar vi läsgapet i svensk skola. Ett andraspråksperspektiv på läskrisen",
+          "authors": "Nilsson, Josefin & Pettersson, Karin",
+          "year": "2025",
+          "isbn": "",
+          "publisher": "Näringslivets skolforum",
+          "edition": ""
+        },
+        {
+          "title": "Skönlitteratur i andraspråksundervisningen",
+          "authors": "Olofsson, Mikael, Aldén, Kristina & Wiksten, Maria (red.)",
+          "year": "2025",
+          "isbn": "",
+          "publisher": "Stockholm: Liber",
+          "edition": "1"
+        },
+        {
+          "title": "Kommunikativa klassrumspraktiker. Tidig läs- och skrivundervisning",
+          "authors": "Schmidt, Catarina",
+          "year": "2023",
+          "isbn": "",
+          "publisher": "Lund: Studentlitteratur",
+          "edition": "1"
+        },
+        {
+          "title": "Dialogisk högläsning i förskoleklassen och årskurs 1: ”Jag tycker att molnbullen smakar delikat”",
+          "authors": "Schmidt, Catarina & Hvit Lindstrand, Sara",
+          "year": "2022",
+          "isbn": "",
+          "publisher": "Forskning om undervisning och lärande, 10 (1)",
+          "edition": ""
+        },
+        {
+          "title": "Främja skrivkunskaper i de tidigaste skolåren",
+          "authors": "Skolforskningsinstitutet",
+          "year": "",
+          "isbn": "",
+          "publisher": "Skolforskningsinstitutet: Systematisk forskningssammanställning 2024:2",
+          "edition": ""
+        },
+        {
+          "title": "Nya språket lyfter. Bedömningsstöd i svenska som andraspråk för grundskolans årskurs 1–6",
+          "authors": "Skolverket",
+          "year": "2023",
+          "isbn": "",
+          "publisher": "",
+          "edition": ""
+        },
+        {
+          "title": "Joining the adventures of Sally Jones: Discursive strategies for providing access to literary language in a linguistically diverse classroom",
+          "authors": "Walldén, Robert & Nygård Larsson, Pia",
+          "year": "2022",
+          "isbn": "",
+          "publisher": "Linguistics and Education, 72, Article 101121",
+          "edition": ""
+        }
+      ]
+    },
+    {
       "code": "SMF10U",
       "name": "Språk-, läs-, skriv- och matematikdidaktisk fördjupning för undervisning i förskolan utifrån första- och andraspråksperspektiv",
       "credits": "15 hp",
       "level": "Avancerad nivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "SMF11U",
       "books": [
         {
           "title": "Moment 1",
