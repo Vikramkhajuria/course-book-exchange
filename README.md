@@ -2,41 +2,41 @@
 
 <img src="docs/hero.png" alt="Course Book Swap: buy, sell and give away course books between HKR students" width="100%">
 
-# 📚 Course Book Swap
+# Course Book Swap
 
 **The second-hand course book market for students at Högskolan Kristianstad (HKR).**
 Find the book for your course, see who is selling it nearby, and book a 15-minute handover on campus, all in two taps.
 
 [![Built with Lovable](https://img.shields.io/badge/Built%20with-Lovable-ff4f8b?style=for-the-badge)](https://lovable.dev)
-[![Lovable hackathon](https://img.shields.io/badge/Lovable%20hackathon-built%20in%202%20hours-6dc71d?style=for-the-badge)](#-built-at-the-lovable-hackathon)
-[![Data from hkr.se](https://img.shields.io/badge/Course%20data-hkr.se-148200?style=for-the-badge)](#-real-hkr-data-synced-every-saturday)
+[![Lovable hackathon](https://img.shields.io/badge/Lovable%20hackathon-built%20in%202%20hours-6dc71d?style=for-the-badge)](#built-at-the-lovable-hackathon)
+[![Data from hkr.se](https://img.shields.io/badge/Course%20data-hkr.se-148200?style=for-the-badge)](#real-hkr-data-synced-every-saturday)
 
-![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61dafb)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![TanStack Start](https://img.shields.io/badge/TanStack-Start-ff4154)
-![Tailwind](https://img.shields.io/badge/Tailwind%204-shadcn%2Fui-38bdf8?logo=tailwindcss&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind%204-shadcn%2Fui-38bdf8)
 ![Tests](https://img.shields.io/badge/tests-67%20passing-6dc71d)
-![Weekly sync](https://img.shields.io/badge/HKR%20sync-every%20Saturday-222222?logo=githubactions&logoColor=white)
+![Weekly sync](https://img.shields.io/badge/HKR%20sync-every%20Saturday-222222)
 
 </div>
 
 ---
 
-## ⚡ Built at the Lovable hackathon
+## Built at the Lovable hackathon
 
 Course Book Swap went from an idea to a working, clickable marketplace in **2 hours** at the **Lovable hackathon** (November 2026).
 
 | | |
 |---|---|
-| 📱 **15 screens** | Login, nickname setup, search, course, book, listing, sell flow, my listings, bookings, booking with chat, seller profile, settings, report, privacy and terms |
-| 🎓 **268 real HKR courses** | **1,765 reading-list entries** pulled straight from hkr.se, no hand-typed data |
-| 🤖 **Weekly auto-sync** | A GitHub Action refreshes the HKR course data every Saturday, and it has already run on its own |
-| ✅ **67 unit tests** | Booking rules, listing rules, notifications, validation and the course catalogue |
-| 🧪 **Zero backend** | The whole marketplace runs in the browser, so anyone can demo it with no setup and no accounts |
+| **15 screens** | Login, nickname setup, search, course, book, listing, sell flow, my listings, bookings, booking with chat, seller profile, settings, report, privacy and terms |
+| **268 real HKR courses** | **1,765 reading-list entries** pulled straight from hkr.se, no hand-typed data |
+| **Weekly auto-sync** | A GitHub Action refreshes the HKR course data every Saturday, and it has already run on its own |
+| **67 unit tests** | Booking rules, listing rules, notifications, validation and the course catalogue |
+| **Zero backend** | The whole marketplace runs in the browser, so anyone can demo it with no setup and no accounts |
 
 ---
 
-## 🎯 The problem
+## The problem
 
 Every HKR course has a required book. New copies are expensive, and the students who finished the course last term have the exact same book sitting on a shelf. Facebook groups are messy: wrong editions, no-shows, and endless "is this still available?" messages.
 
@@ -44,7 +44,7 @@ Every HKR course has a required book. New copies are expensive, and the students
 
 ---
 
-## 🎬 The whole flow in 15 seconds
+## The whole flow in 15 seconds
 
 <div align="center">
 <img src="docs/demo-flow.gif" alt="Demo: Anna finds the Java book, books a slot, Sofia accepts, they chat, then confirm the handover" width="300">
@@ -54,58 +54,44 @@ Anna (Computer Science) needs *Java: Steg för steg* for **DA556C Programmering 
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/01-login.png" width="240"><br><b>Student login</b><br><sub>Only <code>@stud.hkr.se</code> addresses, plus one-tap demo accounts</sub></td>
-    <td align="center"><img src="docs/screenshots/02-home.png" width="240"><br><b>Home</b><br><sub>Search by course code, title or ISBN</sub></td>
-    <td align="center"><img src="docs/screenshots/03-book.png" width="240"><br><b>Book page</b><br><sub>Every copy for sale, with price, condition and seller</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/04-listing.png" width="240"><br><b>Listing</b><br><sub>Edition, notes and highlighting, all up front</sub></td>
-    <td align="center"><img src="docs/screenshots/05-pick-slot.png" width="240"><br><b>Pick a time</b><br><sub>The seller's free 15/30-min slots on campus</sub></td>
-    <td align="center"><img src="docs/screenshots/06-request-sent.png" width="240"><br><b>Request sent</b><br><sub>Clear status and a deadline for the seller</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/07-notification.png" width="240"><br><b>Notifications</b><br><sub>The seller is told right away</sub></td>
-    <td align="center"><img src="docs/screenshots/08-accept.png" width="240"><br><b>Accept or decline</b><br><sub>One tap for the seller</sub></td>
-    <td align="center"><img src="docs/screenshots/09-chat.png" width="240"><br><b>In-app chat</b><br><sub>Opens after acceptance, and blocks phone numbers and links</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/11-sell.png" width="240"><br><b>Sell in 4 steps</b><br><sub>Price or free, with a price hint from other listings</sub></td>
-    <td align="center"><img src="docs/screenshots/13-handover.png" width="240"><br><b>Handover check</b><br><sub>Both sides confirm, and no-shows are flagged</sub></td>
-    <td align="center"><img src="docs/screenshots/10-simulated-email.png" width="240"><br><b>Email preview</b><br><sub>What the real service would send</sub></td>
-  </tr>
-</table>
+<div align="center">
+
+<img src="docs/screenshots/row-1.png" alt="Student login, home and book page" width="100%">
+<img src="docs/screenshots/row-2.png" alt="Listing, picking a time and request sent" width="100%">
+<img src="docs/screenshots/row-3.png" alt="Notifications, accept or decline and in-app chat" width="100%">
+<img src="docs/screenshots/row-4.png" alt="Sell flow, handover check and email preview" width="100%">
+
+</div>
 
 ---
 
-## ✨ Features
+## Features
 
 **For buyers**
-- 🔎 Search by **course code, course name, book title or ISBN**
-- 📖 Course and book pages built from **HKR's real reading lists**
-- 🗓️ Pick one of the seller's **15 or 30-minute slots** at a campus spot (library entrance, student union, bus stop and so on)
-- 📅 **Add to calendar** (`.ics` file) once the booking is accepted
+- Search by **course code, course name, book title or ISBN**
+- Course and book pages built from **HKR's real reading lists**
+- Pick one of the seller's **15 or 30-minute slots** at a campus spot (library entrance, student union, bus stop and so on)
+- **Add to calendar** (`.ics` file) once the booking is accepted
 
 **For sellers**
-- 🏷️ List a book **for a price (1–2000 kr) or for free**, with optional "negotiable"
-- 💡 **Price hint**: the average, lowest and highest price of other listings of the same book
-- ⚠️ "**Different edition**" warning when your copy doesn't match the course edition
-- ✏️ Edit, renew, mark as sold or delete, with listings expiring after 30 days
+- List a book **for a price (1–2000 kr) or for free**, with optional "negotiable"
+- **Price hint**: the average, lowest and highest price of other listings of the same book
+- "**Different edition**" warning when your copy doesn't match the course edition
+- Edit, renew, mark as sold or delete, with listings expiring after 30 days
 
 **Trust and safety**
-- 🎓 Sign-in limited to **`@stud.hkr.se`** emails (no `+aliases`)
-- 💬 Chat opens **only after the seller accepts**, and messages with emails, phone numbers or links are rejected
-- 🚩 **Report** listings and users, and **block** users both ways (hides listings and cancels open bookings)
-- 🤝 **Handover check** after every meeting: "Handover done", "I could not come" or "The other person did not show up"
-- 🛡️ All user text is rendered as **plain text**, so no HTML injection
-- 💸 **No payments in the app**: you pay in person with Swish or cash, and the app shows safety tips
+- Sign-in limited to **`@stud.hkr.se`** emails (no `+aliases`)
+- Chat opens **only after the seller accepts**, and messages with emails, phone numbers or links are rejected
+- **Report** listings and users, and **block** users both ways (hides listings and cancels open bookings)
+- **Handover check** after every meeting: "Handover done", "I could not come" or "The other person did not show up"
+- All user text is rendered as **plain text**, so no HTML injection
+- **No payments in the app**: you pay in person with Swish or cash, and the app shows safety tips
 
 ---
 
-## 📏 Rules that keep it fair
+## Rules that keep it fair
 
 | Rule | Value |
 |---|---|
@@ -123,7 +109,7 @@ All rules live in plain TypeScript (`src/lib/rules.ts`, `listings.ts`, `bookings
 
 ---
 
-## 🎓 Real HKR data, synced every Saturday
+## Real HKR data, synced every Saturday
 
 The courses and books in the app come from **Högskolan Kristianstad's public course catalogue on [hkr.se](https://www.hkr.se)**.
 
@@ -153,7 +139,7 @@ npm run sync:hkr -- --limit 20 # quick test
 
 ---
 
-## 🕹️ Demo it in 60 seconds
+## Demo it in 60 seconds
 
 1. Open the app and tap **Try demo as Anna**.
 2. Open **DA556C Programmering i Java**, then *Java: Steg för steg*, then Sofia's copy.
@@ -167,7 +153,7 @@ The demo panel also has **Simulated emails**, which shows every email the real s
 
 ---
 
-## 🧱 Tech stack
+## Tech stack
 
 | Layer | Tools |
 |---|---|
@@ -181,7 +167,7 @@ The demo panel also has **Simulated emails**, which shows every email the real s
 
 ---
 
-## 🚀 Run it locally
+## Run it locally
 
 ```bash
 git clone https://github.com/Vikramkhajuria/course-book-exchange.git
@@ -199,7 +185,7 @@ npm run sync:hkr   # refresh course data from hkr.se
 
 ---
 
-## 🗂️ Project structure
+## Project structure
 
 ```
 src/
@@ -223,7 +209,7 @@ scripts/sync-hkr.mjs   # HKR course + literature sync
 
 ---
 
-## 🛣️ What's next
+## What's next
 
 - [ ] Real accounts with **email codes** to `@stud.hkr.se` (Lovable Cloud / Supabase Auth)
 - [ ] A real database with row-level security, so listings are shared between devices
@@ -234,7 +220,7 @@ scripts/sync-hkr.mjs   # HKR course + literature sync
 
 ---
 
-## ⚠️ Prototype notice
+## Prototype notice
 
 This is a **hackathon prototype**. Data lives in your browser, login is simulated, and **no real emails or payments** are sent. Demo users and listings are made up; course and book data is real and comes from hkr.se.
 
@@ -242,12 +228,12 @@ This is a **hackathon prototype**. Data lives in your browser, login is simulate
 
 ---
 
-## 👥 Contributors
+## Contributors
 
 <table>
   <tr>
     <td align="center"><a href="https://github.com/Vikramkhajuria"><img src="https://github.com/Vikramkhajuria.png" width="90" alt="Vikram Khajuria"><br><b>Vikram Khajuria</b></a><br><sub>Idea, product and build<br>Software Development @ HKR</sub></td>
-    <td align="center"><a href="https://lovable.dev"><img src="https://img.shields.io/badge/♥-Lovable-ff4f8b?style=for-the-badge" alt="Lovable"><br><b>Lovable</b></a><br><sub>AI app builder: screens, design<br>and GitHub sync</sub></td>
+    <td align="center"><a href="https://lovable.dev"><img src="https://img.shields.io/badge/-Lovable-ff4f8b?style=for-the-badge" alt="Lovable"><br><b>Lovable</b></a><br><sub>AI app builder: screens, design<br>and GitHub sync</sub></td>
   </tr>
 </table>
 
@@ -257,5 +243,5 @@ This is a **hackathon prototype**. Data lives in your browser, login is simulate
 - **[Högskolan Kristianstad](https://www.hkr.se)**, the source of all course and literature data.
 
 <div align="center">
-<sub>Built with 💚 in Kristianstad, at the Lovable hackathon.</sub>
+<sub>Built in Kristianstad, at the Lovable hackathon.</sub>
 </div>
