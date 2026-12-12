@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T15:21:16.837Z",
+  "generatedAt": "2026-12-12T21:45:55.923Z",
   "courses": [
     {
       "code": "3FOR012",
@@ -1359,7 +1359,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "DA569B",
       "books": [
         {
           "title": "Game Programming with Unity and C#: A Complete Beginner’s Guide",
@@ -2767,11 +2767,11 @@
         },
         {
           "title": "Fysiologi: med relevant anatomi",
-          "authors": "Henriksson, Olle, Rasmusson, Margareta",
-          "year": "2018",
+          "authors": "Henriksson, Olle & Rasmusson, Margareta",
+          "year": "2025",
           "isbn": "",
-          "publisher": "Lund: Studentlitteratur",
-          "edition": "4"
+          "publisher": "Studentlitteratur AB",
+          "edition": "5"
         },
         {
           "title": "Lärande bedömning",
@@ -5217,7 +5217,7 @@
       "credits": "30 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "HEM11F",
       "books": [
         {
           "title": "Våra livsmedel från jord till bord: en bok i råvarukunskap",
@@ -5509,7 +5509,7 @@
       "credits": "15 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "HMK11F",
       "books": [
         {
           "title": "Didaktik för hem- och konsumentkunskap",
@@ -5551,7 +5551,7 @@
       "credits": "15 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "HMK51F",
       "books": [
         {
           "title": "Didaktik för hem- och konsumentkunskap",
@@ -10386,6 +10386,22 @@
           "edition": "3"
         },
         {
+          "title": "Geriatriska sjukdomar",
+          "authors": "Kragh, Annika & Midlöv, Patrik",
+          "year": "2026",
+          "isbn": "",
+          "publisher": "Studentlitteratur",
+          "edition": "4"
+        },
+        {
+          "title": "Äldres läkemedelbehandling",
+          "authors": "Kragh, Annika, Eriksson, Tommy & Midlöv, Patrik",
+          "year": "2022",
+          "isbn": "",
+          "publisher": "Studentlitteratur",
+          "edition": ""
+        },
+        {
           "title": "Gerodonti: äldretandvård i teori och praktik",
           "authors": "Lindmark, Ulrika, Skott, Pia, Stenberg, Inger & Wårdh, Inger",
           "year": "2019",
@@ -13025,7 +13041,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "SO1901",
       "books": [
         {
           "title": "Intersektionalitet: kritiska reflektioner över (o)jämlikhetens landskap",
