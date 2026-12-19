@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T21:45:55.923Z",
+  "generatedAt": "2026-12-19T11:39:37.436Z",
   "courses": [
     {
       "code": "3FOR012",
@@ -1189,7 +1189,7 @@
       "credits": "5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "BLV151",
       "books": [
         {
           "title": "Medicinsk mikrobiologi och immunologi",
@@ -1207,7 +1207,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "DA541B",
       "books": [
         {
           "title": "Computer Networks and Internets",
@@ -1279,7 +1279,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "DA559B",
       "books": [
         {
           "title": "Node.js: Novice to Ninja",
@@ -5363,7 +5363,7 @@
       "credits": "30 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "HEM51F",
       "books": [
         {
           "title": "Våra livsmedel från jord till bord: en bok i råvarukunskap",
@@ -10189,7 +10189,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "MV1804",
       "books": [
         {
           "title": "Innovation and Entrepreneurship",
@@ -10265,7 +10265,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "NE6312",
       "books": [
         {
           "title": "Hållbar utveckling - nyanser och tolkningar",
@@ -10291,7 +10291,7 @@
       "credits": "15 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "NE6511",
       "books": [
         {
           "title": "Fastighetsvärdering. Om värdeteori och värderingsmetoder",
@@ -12181,7 +12181,7 @@
       "credits": "7,5 hp",
       "level": "Avancerad nivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "PSYK22",
       "books": [
         {
           "title": "Cognitive Neuroscience",
@@ -12285,7 +12285,7 @@
       "credits": "3 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "PSYS11",
       "books": [
         {
           "title": "Sömn vid hälsa och ohälsa",
@@ -13015,7 +13015,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "SO1803",
       "books": [
         {
           "title": "Migration och etnicitet. Perspektiv på mångfald i Sverige",
