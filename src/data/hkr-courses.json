@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T11:39:37.436Z",
+  "generatedAt": "2026-12-26T12:38:50.988Z",
   "courses": [
     {
       "code": "3FOR012",
@@ -10069,7 +10069,7 @@
       "credits": "15 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "MV1453",
       "books": [
         {
           "title": "Hydraulik för tekniker",
@@ -12031,7 +12031,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "PSP510",
       "books": [
         {
           "title": "The Oxford Handbook of Political Psychology 3rd ed",
@@ -16509,7 +16509,7 @@
       "credits": "7,5 hp",
       "level": "Grundnivå",
       "ended": false,
-      "replacedBy": "",
+      "replacedBy": "VAT301",
       "books": [
         {
           "title": "Dricksvattenteknik 1., Vatten i natur och samhälle. Publikation U6",
